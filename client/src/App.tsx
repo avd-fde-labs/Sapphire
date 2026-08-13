@@ -15,6 +15,7 @@ import MyRecommendations from "@/pages/my-recommendations";
 import SapphireWellnessCoachPage from "@/pages/sapphire-wellness-coach";
 import Home from "@/pages/home";
 import FindPartner from "@/pages/find-partner";
+import BodyTemperaturePage from "@/pages/body-temperature";
 import Callback from "@/pages/callback";
 import NotFound from "@/pages/not-found";
 import { useAuth } from "@/hooks/useAuth";
@@ -97,6 +98,7 @@ function Router() {
       <Route path="/partner-services" component={isAuthenticated ? PartnerServices : Home} />
       <Route path="/my-services" component={isAuthenticated ? MyServices : Home} />
       <Route path="/find-partner" component={isAuthenticated ? FindPartner : Home} />
+      <Route path="/body-temperature" component={isAuthenticated ? BodyTemperaturePage : Home} />
       <Route component={NotFound} />
     </Switch>
   );

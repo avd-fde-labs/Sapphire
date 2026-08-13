@@ -1,0 +1,45 @@
+// temperatureChart.graphql
+// Story: MVWICA-8 (T044)
+
+query GetTemperatureChart(
+  $userId: ID!
+  $range: ChartRange!
+  $from: String!
+  $to: String!
+  $deviceSourceId: String
+  $unit: TemperatureUnit
+) {
+  temperatureChart(
+    userId: $userId
+    range: $range
+    from: $from
+    to: $to
+    deviceSourceId: $deviceSourceId
+    unit: $unit
+  ) {
+    userId
+    range
+    from
+    to
+    unit
+    dataPoints {
+      timestamp
+      minValue
+      maxValue
+      avgValue
+      recordCount
+    }
+  }
+}
+
+mutation UpdateTemperatureUnitPreference($input: UpdateTemperatureUnitPreferenceInput!) {
+  updateTemperatureUnitPreference(input: $input) {
+    unit
+    errors {
+      field
+      message
+    }
+  }
+}
+
+# Made with Bob
