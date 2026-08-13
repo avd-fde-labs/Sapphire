@@ -1,4 +1,4 @@
-import { Heart, LayoutDashboard, LogOut, Crown, Zap, Sparkles, ChevronDown, Users, Briefcase, UserCircle, Bell, Wrench, Star, Building2, ShoppingBag, MessageCircle, Search } from "lucide-react";
+import { Heart, LayoutDashboard, LogOut, Crown, Zap, Sparkles, ChevronDown, Users, Briefcase, UserCircle, Bell, Wrench, Star, Building2, ShoppingBag, MessageCircle, Search, Thermometer } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -56,6 +56,7 @@ export default function Sidebar({ className }: SidebarProps) {
       setAccountExpanded(true);
     }
   }, [location]);
+
 
   // GraphQL mutation for upgrading to premium
   const [upgradeToPremium, { loading: upgrading }] = useMutation<UpgradeUserToPremiumData>(UPGRADE_USER_TO_PREMIUM, {
@@ -135,6 +136,20 @@ export default function Sidebar({ className }: SidebarProps) {
         >
           <LayoutDashboard className="w-5 h-5 mr-3" />
           Dashboard
+        </Link>
+
+        {/* Body Temperature — MVWICA-8 */}
+        <Link
+          href="/body-temperature"
+          className={cn(
+            "flex items-center px-3 py-2 text-sm font-medium rounded-lg",
+            location === "/body-temperature"
+              ? "text-primary bg-blue-50"
+              : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+          )}
+        >
+          <Thermometer className="w-5 h-5 mr-3" />
+          Body Temperature
         </Link>
 
         {/* My Account Section */}
